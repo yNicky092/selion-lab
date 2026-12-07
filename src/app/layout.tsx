@@ -187,6 +187,28 @@ const structuredData = {
       description:
         "From a single transistor to a working computer, built with real silicon physics. A 3D VLSI hardware-engineering sandbox and 72-level campaign game.",
     },
+    {
+      "@type": "WebPage",
+      "@id": "https://selionlab.com/vision/#webpage",
+      url: "https://selionlab.com/vision/",
+      name: "Selion Lab",
+      isPartOf: { "@id": "https://selionlab.com/#website" },
+      about: { "@id": "https://selionlab.com/#organization" },
+      description:
+        "Studio vision and software-simulated architectures: SERMM-16 (16-bit RISC CPU), SEVM & FLUX (4-lane vector GPU), EmergenceOS-16 (EOS-16.serm), and Virtual Fab.",
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://selionlab.com/vision/#virtual-fab",
+      name: "Virtual Fab",
+      url: "https://selionlab.com/vision/#virtual-fab",
+      applicationCategory: "SimulationApplication",
+      author: { "@id": "https://selionlab.com/#organization" },
+      publisher: { "@id": "https://selionlab.com/#organization" },
+      description:
+        "Playable silicon manufacturing simulator starting from Verilog netlists, stepping through simulated photolithography, etching, doping, metallization, and wafer packaging.",
+    },
   ],
 };
 
@@ -203,9 +225,9 @@ export default function RootLayout({
       <body>
         <Script
           src="https://www.googletagmanager.com/gtm.js?id=GTM-TLHH2RW6"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
-        <Script id="google-tag-gtm" strategy="beforeInteractive">
+        <Script id="google-tag-gtm" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());`}

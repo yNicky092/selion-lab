@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
 
@@ -32,14 +33,18 @@ export default function AboutPage() {
           </div>
 
           <div className={styles.crestWrap}>
-            <img
+            <Image
               src="/brand/logo-light.png"
               alt="Selion Lab Studio Emblem"
+              width={649}
+              height={472}
               className={`brand-light ${styles.crest}`}
             />
-            <img
+            <Image
               src="/brand/logo-dark.png"
               alt="Selion Lab Studio Emblem"
+              width={649}
+              height={474}
               className={`brand-dark ${styles.crest}`}
             />
           </div>

@@ -4,16 +4,16 @@ import Link from "next/link";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Vision · Selion Lab",
+  title: "Selion Lab",
   description:
     "Selion Lab's studio vision and simulated architectures: SERMM-16 (16-bit RISC CPU), SEVM & FLUX (4-lane vector GPU), EmergenceOS-16 (EOS-16.serm), and Virtual Fab.",
   alternates: {
     canonical: "/vision/",
   },
   openGraph: {
-    title: "Vision · Selion Lab",
+    title: "Selion Lab",
     description:
-      "Original software-simulated machines — SERMM-16, SEVM & FLUX, EmergenceOS-16 — and Virtual Fab.",
+      "Original software-simulated machines (SERMM-16, SEVM & FLUX, EmergenceOS-16) and Virtual Fab.",
     url: "https://selionlab.com/vision/",
   },
 };
@@ -30,9 +30,9 @@ export default function VisionPage() {
           </h1>
           <p className={styles.lead}>
             SERMM-16, SEVM &amp; FLUX, and EmergenceOS-16 are original simulated
-            architectures—a <span className="mono">16-bit</span> RISC processor,
+            architectures, a <span className="mono">16-bit</span> RISC processor,
             a <span className="mono">4-lane</span> vector GPU, and a bare-metal
-            operating system—built on our switch-level engine as end-to-end
+            operating system, built on our switch-level engine as end-to-end
             proofs of concept.
           </p>
         </div>

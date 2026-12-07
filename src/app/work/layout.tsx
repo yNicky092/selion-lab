@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Selion Lab",
   description:
-    "Explore Silicon Emergence (72 levels, 6 chapters, and Infinite Sandbox on Desktop and Android), our simulated SERMM-16, SEVM, FLUX, and EmergenceOS-16 architectures, and Virtual Fab.",
+    "Explore Silicon Emergence: a 72-level campaign across 6 chapters plus Infinite Sandbox on Desktop and Android, featuring 3D FinFET place-and-route and Glass-Box ICs.",
   alternates: {
     canonical: "/work/",
   },
   openGraph: {
     title: "Selion Lab",
     description:
-      "Silicon Emergence, SERMM-16, SEVM & FLUX, EmergenceOS-16, and Virtual Fab by Selion Lab.",
+      "Silicon Emergence by Selion Lab: 72-level campaign, 6 chapters + Infinite Sandbox, 3D FinFET place-and-route, and Glass-Box ICs on Desktop & Android.",
     url: "https://selionlab.com/work/",
     images: [
       {

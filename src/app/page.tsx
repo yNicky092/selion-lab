@@ -11,10 +11,7 @@ export default function HomePage() {
       <section className={styles.hero}>
         <div className="container">
           <div className={styles.heroCenter}>
-            <div className={styles.welcomePill}>
-              <span className={styles.welcomeDot} />
-              <span>Welcome to Selion Lab</span>
-            </div>
+            <p className={styles.heroEyebrow}>Welcome to Selion Lab</p>
             <h1 className={styles.heroTitle}>
               We turn real silicon physics into places you can play.
             </h1>
@@ -97,9 +94,11 @@ export default function HomePage() {
             <div className={styles.spotlightGrid}>
               <div>
                 <div className={styles.spotlightTitleRow}>
-                  <img
+                  <Image
                     src="/brand/silicon-emergence-icon.png"
                     alt="Silicon Emergence app icon"
+                    width={68}
+                    height={68}
                     className={styles.gameIcon}
                   />
                   <div>

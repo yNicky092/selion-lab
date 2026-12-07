@@ -400,3 +400,43 @@ a {
     gap: 3.5rem;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .orb-1,
+  .orb-2,
+  .orb-3 {
+    animation: none;
+  }
+
+  .light-orb {
+    will-change: auto;
+    transition: none;
+  }
+
+  .media-window img {
+    transition: none;
+  }
+
+  .media-window:hover img {
+    transform: none;
+  }
+
+  .btn-primary,
+  .btn-glass,
+  .text-action {
+    transition: none;
+  }
+
+  .btn-primary:hover,
+  .btn-glass:hover {
+    transform: none;
+  }
+
+  .text-action:hover {
+    gap: 6px;
+  }
+}

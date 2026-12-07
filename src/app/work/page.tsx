@@ -88,9 +88,11 @@ export default function WorkPage() {
         {/* Flagship Game Header */}
         <div className={styles.intro}>
           <div className={styles.gameHeaderRow}>
-            <img
+            <Image
               src="/brand/silicon-emergence-icon.png"
               alt="Silicon Emergence app icon"
+              width={76}
+              height={76}
               className={styles.gameIconLg}
             />
             <div>

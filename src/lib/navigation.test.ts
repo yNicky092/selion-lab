@@ -5,8 +5,8 @@ import {
   FOOTER_LINKS,
   isNavItemActive,
   normalizePath,
-} from "./navigation";
-import { SIMULATED_ARCHITECTURES } from "./architecture";
+} from "./navigation.ts";
+import { SIMULATED_ARCHITECTURES } from "./architecture.ts";
 
 test("Silicon Emergence and Vision are separate links in header and footer", () => {
   const navLabels = NAV_ITEMS.map((item) => item.label);

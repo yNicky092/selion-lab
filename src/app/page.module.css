@@ -9,28 +9,11 @@
   text-align: center;
 }
 
-.welcomePill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 15px;
-  border-radius: 999px;
-  background: var(--glass-fill);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
-  border-top-color: var(--glass-rim);
-  box-shadow: var(--glass-shadow);
+.heroEyebrow {
   font-size: 0.84rem;
-  color: var(--ink-2);
-  margin-bottom: 1.5rem;
-}
-
-.welcomeDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-ink);
+  font-weight: 500;
+  color: var(--accent-ink);
+  margin-bottom: 1.15rem;
 }
 
 .heroTitle {

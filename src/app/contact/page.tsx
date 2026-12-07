@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import styles from "./page.module.css";
+
+const STUDIO_EMAIL = "contact@selionlab.com";
 
 export default function ContactPage() {
   const [name, setName] = useState("");
@@ -14,6 +16,45 @@ export default function ContactPage() {
     message?: string;
   }>({});
   const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(STUDIO_EMAIL);
+      } else {
+        throw new Error("Clipboard API unavailable");
+      }
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = STUDIO_EMAIL;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+
+    setCopied(true);
+    if (copyTimerRef.current) {
+      clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = setTimeout(() => {
+      setCopied(false);
+      copyTimerRef.current = null;
+    }, 2000);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,7 +72,7 @@ export default function ContactPage() {
     }
   };
 
-  const mailtoHref = `mailto:contact@selionlab.com?subject=${encodeURIComponent(
+  const mailtoHref = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(
     `[${topic}] from ${name.trim()}`
   )}&body=${encodeURIComponent(message.trim())}`;
 
@@ -49,12 +90,22 @@ export default function ContactPage() {
 
             <div className={styles.directBlock}>
               <p className={styles.directLabel}>Direct studio email</p>
-              <a
-                href="mailto:contact@selionlab.com"
-                className={styles.directEmail}
-              >
-                contact@selionlab.com
-              </a>
+              <div className={styles.directEmailRow}>
+                <a
+                  href={`mailto:${STUDIO_EMAIL}`}
+                  className={styles.directEmail}
+                >
+                  {STUDIO_EMAIL}
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className={styles.copyBtn}
+                  aria-live="polite"
+                >
+                  {copied ? "Copied" : "Copy Email"}
+                </button>
+              </div>
               <p className={styles.directNote}>
                 Every note lands straight in our studio inbox and is read directly by our team.
               </p>
@@ -156,6 +207,14 @@ export default function ContactPage() {
                   <a href={mailtoHref} className="btn-primary">
                     Open in Mail Client →
                   </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="btn-glass"
+                    aria-live="polite"
+                  >
+                    {copied ? "Copied" : "Copy Email"}
+                  </button>
                   <button
                     type="button"
                     onClick={() => {

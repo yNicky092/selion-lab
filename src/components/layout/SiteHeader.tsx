@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV_ITEMS, isNavItemActive } from "@/lib/navigation";
@@ -62,16 +63,20 @@ export function SiteHeader() {
             onClick={() => handleNavClick("/")}
             aria-label="Selion Lab Home"
           >
-            <img
+            <Image
               src="/brand/favicon-light.png"
               alt=""
               aria-hidden="true"
+              width={26}
+              height={26}
               className={`brand-light ${styles.brandMark}`}
             />
-            <img
+            <Image
               src="/brand/favicon-dark.png"
               alt=""
               aria-hidden="true"
+              width={26}
+              height={26}
               className={`brand-dark ${styles.brandMark}`}
             />
             <span className={styles.brandWordmark}>SELION LAB</span>

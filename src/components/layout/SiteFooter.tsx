@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { FOOTER_LINKS } from "@/lib/navigation";
 import styles from "./SiteFooter.module.css";
@@ -9,16 +10,20 @@ export function SiteFooter() {
       <div className={`container ${styles.inner}`}>
         <div className={styles.brandGroup}>
           <Link href="/" aria-label="Selion Lab Home" className={styles.brandLink}>
-            <img
+            <Image
               src="/brand/favicon-light.png"
               alt=""
               aria-hidden="true"
+              width={22}
+              height={22}
               className={`brand-light ${styles.footerMark}`}
             />
-            <img
+            <Image
               src="/brand/favicon-dark.png"
               alt=""
               aria-hidden="true"
+              width={22}
+              height={22}
               className={`brand-dark ${styles.footerMark}`}
             />
             <span className={styles.footerWordmark}>SELION LAB</span>

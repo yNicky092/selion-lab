@@ -315,3 +315,13 @@
     height: 60px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .tabBtn {
+    transition: none;
+  }
+
+  .tabBtn:hover {
+    transform: none;
+  }
+}
